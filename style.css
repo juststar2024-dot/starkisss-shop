@@ -9084,3 +9084,98 @@ h1 span {
     }
 
 }
+/* =========================
+   УПРАВЛЕНИЕ РОЗЫГРЫШЕМ
+========================= */
+
+.giveaway-admin {
+    margin-top: 40px;
+}
+
+.giveaway-admin-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 14px;
+    background: rgba(130, 150, 255, 0.08);
+}
+
+.giveaway-admin-item input {
+    min-width: 120px;
+    flex: 1;
+}
+
+.giveaway-admin-item button {
+    cursor: pointer;
+}
+
+#giveawayAdminMessage {
+    margin: 12px 0;
+}
+
+/* =========================
+   ЦВЕТНЫЕ СТРОКИ ТОП-3
+========================= */
+
+.giveaway-table tbody tr.row-first {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 214, 90, 0.18),
+        rgba(255, 214, 90, 0.04)
+    );
+    outline: 1px solid rgba(255, 214, 90, 0.35);
+}
+
+.giveaway-table tbody tr.row-second {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 154, 203, 0.18),
+        rgba(255, 154, 203, 0.04)
+    );
+    outline: 1px solid rgba(255, 154, 203, 0.35);
+}
+
+.giveaway-table tbody tr.row-third {
+    background: linear-gradient(
+        90deg,
+        rgba(130, 217, 255, 0.18),
+        rgba(130, 217, 255, 0.04)
+    );
+    outline: 1px solid rgba(130, 217, 255, 0.35);
+}
+/* Ссылка на розыгрыш */
+
+.nav .giveaway-nav-link {
+    color: #ffd65a;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.nav .giveaway-nav-link:hover {
+    color: #fff0a6;
+    text-shadow: 0 0 10px rgba(255, 214, 90, 0.6);
+}
+/* =========================
+   ШАПКА — ОДНА СТРОКА
+========================= */
+
+.nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 22px;
+}
+
+.nav a {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Чтобы пункты меню не переносились */
+.nav a br {
+    display: none;
+}
