@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Розыгрыш — Starkisss Shop</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .giveaway-page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .giveaway-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .giveaway-header h1 {
+            margin-bottom: 12px;
+        }
+
+        .giveaway-description {
+            opacity: 0.8;
+        }
+
+        .giveaway-table-wrapper {
+            overflow-x: auto;
+            border-radius: 18px;
+            background: rgba(130, 150, 255, 0.08);
+            padding: 15px;
+        }
+
+        .giveaway-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .giveaway-table th,
+        .giveaway-table td {
+            padding: 16px 14px;
+            border-bottom: 1px solid rgba(130, 150, 255, 0.2);
+        }
+
+        .giveaway-table th {
+            opacity: 0.7;
+        }
+
+        .giveaway-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .giveaway-place {
+            width: 65px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .giveaway-tickets {
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .giveaway-loading,
+        .giveaway-empty,
+        .giveaway-error {
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .giveaway-error {
+            color: #d9534f;
+        }
+
+        .giveaway-back {
+            display: block;
+            width: fit-content;
+            margin: 30px auto 0;
+        }
+
+        @media (max-width: 600px) {
+            .giveaway-page {
+                padding: 35px 12px;
+            }
+
+            .giveaway-table th,
+            .giveaway-table td {
+                padding: 12px 9px;
+            }
+        }
+
+        .giveaway-eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #a99be8;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.giveaway-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(
+        90deg,
+        #8bbdff,
+        #b69aff,
+        #f0c875
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+/* =========================
+   ПРИЗОВЫЕ МЕСТА
+========================= */
+
+.giveaway-place {
+    font-weight: 800;
+    font-size: 17px;
+    width: 70px;
+}
+
+/* Первое место — золото */
+
+.giveaway-place.place-first {
+    color: #ffd65a;
+    text-shadow: 0 0 12px rgba(255, 214, 90, 0.35);
+}
+
+/* Второе место — розовое */
+
+.giveaway-place.place-second {
+    color: #ff9acb;
+    text-shadow: 0 0 12px rgba(255, 154, 203, 0.35);
+}
+
+/* Третье место — голубое */
+
+.giveaway-place.place-third {
+    color: #82d9ff;
+    text-shadow: 0 0 12px rgba(130, 217, 255, 0.35);
+}
+
+
+/* =========================
+   РАМКИ НИКНЕЙМОВ
+========================= */
+
+.giveaway-nickname {
+    display: inline-block;
+    padding: 6px 13px;
+
+    border: 1px solid rgba(173, 165, 255, 0.35);
+    border-radius: 10px;
+
+    background: rgba(173, 165, 255, 0.08);
+
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.giveaway-nickname:hover {
+    border-color: #b8a5ff;
+    background: rgba(173, 165, 255, 0.16);
+}
+
+
+/* =========================
+   КОЛИЧЕСТВО ЗВЁЗД
+========================= */
+
+.giveaway-tickets {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: 700;
+    color: #ffd65a;
+    font-size: 15px;
+}
+
+/* Звёздочка рядом с количеством */
+
+.giveaway-star {
+    display: inline-block;
+    margin-left: 5px;
+    color: #ffd65a;
+    font-size: 20px;
+    line-height: 1;
+
+    text-shadow:
+        0 0 5px rgba(255, 214, 90, 0.8),
+        0 0 12px rgba(255, 214, 90, 0.4);
+
+    animation: starTwinkle 2s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        transform: rotate(0deg) scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: rotate(45deg) scale(1.2);
+        opacity: 0.7;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <main class="giveaway-page">
+
+        <header class="giveaway-header">
+
+    <div class="giveaway-eyebrow">
+        ✦ STARKISSS GIVEAWAY ✦
+    </div>
+
+    <h1>Звёздный рейтинг</h1>
+
+    <p class="giveaway-description">
+        Собирай звёзды и приближайся к победе!
+    </p>
+    <p class="giveaway-description">
+        Конец розыгрыша 31 декабря~
+    </p>
+
+</header>
+
+        <div class="giveaway-table-wrapper">
+
+            <table class="giveaway-table">
+
+                <thead>
+                    <tr>
+                        <th class="giveaway-place">Место</th>
+                        <th>Участник</th>
+                        <th class="giveaway-tickets">Звёздочки</th>
+                    </tr>
+                </thead>
+
+                <tbody id="giveawayTableBody">
+
+                    <tr>
+                        <td colspan="3" class="giveaway-loading">
+                            Загружаем участников...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a href="index.html" class="giveaway-back">
+            ← Вернуться в магазин
+        </a>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="giveaway.js"></script>
+
+</body>
+</html>

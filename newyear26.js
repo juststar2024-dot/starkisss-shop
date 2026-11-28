@@ -18,10 +18,8 @@ const devCodeInput = document.getElementById("devCodeInput");
 const devLoginButton = document.getElementById("devLoginButton");
 const devCancelButton = document.getElementById("devCancelButton");
 
-// Сколько раз нужно нажать на секретную область
 let devClickCount = 0;
 let devClickTimer = null;
-
 
 // =========================================================
 // ОТКРЫТИЕ ОКНА DEV MODE
@@ -29,14 +27,12 @@ let devClickTimer = null;
 
 function openDevLogin() {
     devLogin.classList.remove("hidden");
-
     devCodeInput.value = "";
 
     setTimeout(() => {
         devCodeInput.focus();
     }, 100);
 }
-
 
 // =========================================================
 // ЗАКРЫТИЕ ОКНА
@@ -46,7 +42,6 @@ function closeDevLogin() {
     devLogin.classList.add("hidden");
     devCodeInput.value = "";
 }
-
 
 // =========================================================
 // ПРОВЕРКА КОДА
@@ -67,29 +62,23 @@ devLoginButton.addEventListener("click", async () => {
     }
 });
 
-
-// Можно нажать Enter вместо кнопки
 devCodeInput.addEventListener("keydown", (event) => {
     if (event.key === "Enter") {
         devLoginButton.click();
     }
 });
 
-
-// Отмена
 devCancelButton.addEventListener("click", () => {
     closeDevLogin();
 });
 
 // =========================================================
-// СЕКРЕТНЫЙ ТРИГГЕР
-// 5 кликов по номеру дня
+// СЕКРЕТНЫЙ ТРИГГЕР — 5 КЛИКОВ ПО НОМЕРУ ДНЯ
 // =========================================================
 
 const dayNumberElement = document.getElementById("dayNumber");
 
 dayNumberElement.addEventListener("click", () => {
-
     devClickCount++;
 
     clearTimeout(devClickTimer);
@@ -111,11 +100,9 @@ dayNumberElement.addEventListener("click", () => {
 const SUPABASE_URL = "https://kyqmarqtduhqndbnsfer.supabase.co";
 const SUPABASE_KEY = "sb_publishable_p4iG7aCbUOU_hclOhVh6wg_uxaCo92g";
 
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-);
-
+const supabaseClient = window.supabase
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+    : null;
 
 // =========================================================
 // ПРОВЕРКА КОДА ТЕСТИРОВЩИКА
@@ -123,6 +110,11 @@ const supabaseClient = window.supabase.createClient(
 
 async function verifyTesterCode(code) {
     const cleanCode = code.trim();
+
+    if (!supabaseClient) {
+        alert("Не удалось загрузить Supabase. Проверь подключение к интернету и обнови страницу.");
+        return false;
+    }
 
     if (!cleanCode) {
         alert("Введи код тестировщика.");
@@ -153,7 +145,6 @@ async function verifyTesterCode(code) {
         authenticated: true
     };
 
-    // Запоминаем DEV MODE на этом устройстве
     localStorage.setItem(
         "starkisss_newyear26_dev",
         "true"
@@ -166,1155 +157,183 @@ async function verifyTesterCode(code) {
     return true;
 }
 
-
 /* =========================================================
-   STORY DATA
+   STORY DATA — DAY 1
    ========================================================= */
 
+const say = (text, speaker, character, emotion, position) => ({
+    type: "dialogue",
+    text,
+    speaker,
+    character,
+    emotion,
+    position
+});
+
+const narrate = (text) => ({
+    type: "narration",
+    text
+});
+
 const storyDays = {
-
     1: {
-        title: "Странное известие",
-        task: "Узнайте, что случилось с созвездием.",
+        title: "Давний друг",
+        task: "Узнайте, что случилось с праздничным созвездием.",
         location: "Мастерская Старки",
-
         characters: ["starki", "sugar"],
-
         star: false,
 
-        scenes: [
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "СТАРКИ!!!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "АА—! Шугар?! Ты зачем через окно?!",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Не было времени заходить через дверь!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Это... вообще-то моя мастерская.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Я пришёл по очень важному делу! Исчезло созвездие!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Исчезло?..",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Да! Совсем! Нам нужно его найти!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Хорошо. Сначала разберёмся, что произошло. Потом будем искать.",
-
-                position: "left"
-            }
-        ]
-    },
-
-
-    2: {
-        title: "Зимний лес",
-        task: "Найдите первую звезду вместе с Берри.",
-        location: "Зимний лес",
-
-        characters: ["berry", "sugar", "starki"],
-
-        star: true,
+        endText: "Возвращайтесь завтра за продолжением истории!",
 
         scenes: [
-            {
-                speaker: "Берри",
-                character: "berry",
-
-                text:
-                    "ЗИМА! СНЕГ! ПРАЗДНИК! А ВЫ ЗНАЕТЕ, ЧТО У САНТЫ ЕСТЬ ОЛЕНИ?!",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Угу! Угу! А ещё нам нужна звезда!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Давайте по делу. Берри, ты что-нибудь знаешь о созвездии?",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Берри",
-                character: "berry",
-
-                text:
-                    "Конечно! Я знаю этот лес вдоль и поперёк! И если звезда действительно упала сюда, мы обязательно её найдём.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Берри",
-                character: "berry",
-
-                text:
-                    "Но придётся внимательно смотреть по сторонам. Звёзды маленькие и могут спрятаться где угодно!",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Тогда вперёд! ⭐",
-
-                position: "right"
-            }
-        ]
-    },
-
-
-    3: {
-        title: "Загадочная Frosty",
-        task: "Узнайте, что хочет Frosty взамен звезды.",
-        location: "Снежная поляна",
-
-        characters: ["frosty", "starki", "sugar"],
-
-        star: true,
-
-        scenes: [
-            {
-                speaker: "Frosty",
-                character: "frosty",
-
-                text:
-                    "Вы ищете звезду...",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "ААА! Ты кто?!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Frosty",
-                character: "frosty",
-
-                text:
-                    "Frosty.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "И у тебя действительно есть одна из звёзд.",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Frosty",
-                character: "frosty",
-
-                text:
-                    "Есть. Но просто так я её не отдам.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "А что тебе нужно взамен?..",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Frosty",
-                character: "frosty",
-
-                text:
-                    "Сначала докажите, что действительно хотите её найти.",
-
-                position: "left"
-            }
-        ]
-    },
-
-
-    4: {
-        title: "Испытание Луми",
-        task: "Решите головоломку Луми.",
-        location: "Облачная поляна",
-
-        characters: ["lumi", "sugar", "starki"],
-
-        star: true,
-
-        scenes: [
-            {
-                speaker: "Луми",
-                character: "lumi",
-
-                text:
-                    "Звезда должна попасть в руки того, кто понимает её свет.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Эээ... Я понимаю! Она светится!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Луми",
-                character: "lumi",
-
-                text:
-                    "Не совсем.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Полагаю, она приготовила нам испытание.",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Луми",
-                character: "lumi",
-
-                text:
-                    "Верно. Решите его — и звезда будет вашей.",
-
-                position: "left"
-            }
-        ]
-    },
-
-
-    5: {
-        title: "Горячий шоколад",
-        task: "Отыщите все улики на картинке.",
-        location: "Уютный уголок Синны",
-
-        characters: ["sinna", "sugar", "starki"],
-
-        star: true,
-
-        scenes: [
-            {
-                speaker: "Синна",
-                character: "sinna",
-
-                text:
-                    "Горячий шоколад?..",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Да!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Синна. Мы вообще-то ищем звезду.",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Синна",
-                character: "sinna",
-
-                text:
-                    "Звезду?.. Не видела.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Почему у тебя такой подозрительный вид?",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Синна",
-                character: "sinna",
-
-                text:
-                    "Какой ещё вид? Я просто пью шоколад.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Подозрительно...",
-
-                position: "right"
-            }
-        ]
-    },
-
-
-    6: {
-        title: "Минт против зимы",
-        task: "Разберитесь с Минтом и найдите звезду.",
-        location: "Заснеженная поляна",
-
-        characters: ["mint", "sugar", "starki"],
-
-        star: true,
-
-        scenes: [
-            {
-                speaker: "Минт",
-                character: "mint",
-
-                text:
-                    "Я уже сказал. Зима мне не нравится.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Но это же зимний ивент!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Минт",
-                character: "mint",
-
-                text:
-                    "И что? Кто сказал, что я обязан её любить?",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Минт, у тебя случайно нет одной из звёзд?",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Минт",
-                character: "mint",
-
-                text:
-                    "...",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Минт",
-                character: "mint",
-
-                text:
-                    "Нет.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Ты даже не успел подумать!",
-
-                position: "right"
-            }
-        ]
-    },
-
-
-    7: {
-        title: "Звезда Шугара",
-        task: "Разберитесь, откуда взялась шестая звезда.",
-        location: "Снежная дорога",
-
-        characters: ["sugar", "starki"],
-
-        star: true,
-
-        scenes: [
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Подождите. Звёзд всё ещё не хватает.",
+            narrate("Одним зимним утром Старкиссс как обычно работал в своей мастерской..."),
 
-                position: "left"
-            },
+            say("Так, осталось только сделать хорошее фото...", "Старки", "starki", "thinking", "left"),
 
-            {
-                speaker: "Берри",
-                character: "berry",
-
-                text:
-                    "А Шугар сам не похож на звезду?..",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Чего?! Нет ну вы что! Я не звезда!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Я вообще-то обычный—",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Системное сообщение",
-                character: null,
-
-                text:
-                    "Из кармана Шугара что-то выпало.",
-
-                position: "center"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "...",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Шугар.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Я НЕ ЗНАЮ, КАК ОНА ТУДА ПОПАЛА.",
-
-                position: "right"
-            }
-        ]
-    },
-
-
-    8: {
-        title: "Последняя звезда",
-        task: "Найдите звезду, которой нигде не было видно.",
-        location: "Неизвестное место",
-
-        characters: ["starki", "sugar"],
-
-        star: true,
-
-        scenes: [
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Шесть звёзд у нас есть.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "А должно быть семь...",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Значит, седьмая всё это время была где-то рядом.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Тогда ищем!",
-
-                position: "right"
-            }
-        ]
-    },
-
-
-    9: {
-        title: "Семь звёзд",
-        task: "Соберите найденные звёзды вместе.",
-        location: "Снежная поляна",
-
-        characters: ["starki", "sugar", "berry"],
-
-        star: false,
-
-        scenes: [
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Все семь здесь.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Берри",
-                character: "berry",
-
-                text:
-                    "Значит, теперь созвездие вернётся на небо!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Тогда почему ничего не происходит?",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "...",
-
-                position: "left"
-            }
-        ]
-    },
-
-
-    10: {
-        title: "Что-то не так",
-        task: "Поймите, почему звёзды не складываются.",
-        location: "Снежная поляна",
-
-        characters: ["starki", "lumi"],
-
-        star: false,
-
-        scenes: [
-            {
-                speaker: "Луми",
-                character: "lumi",
-
-                text:
-                    "Вы пытаетесь вернуть их туда, где они были раньше.",
-
-                position: "left"
-            },
+            narrate("Внезапно он почувствовал сильный порыв ветра."),
 
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Да. А разве это неправильно?",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Луми",
-                character: "lumi",
-
-                text:
-                    "Не обязательно.",
-
-                position: "left"
-            }
-        ]
-    },
-
-
-    11: {
-        title: "След на снегу",
-        task: "Попробуйте соединить звёзды.",
-        location: "Снежное поле",
-
-        characters: ["sugar", "starki"],
-
-        star: false,
-
-        scenes: [
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "А если попробовать соединить их по-другому?",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Нам нужно найти правильный порядок.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Системное сообщение",
-                character: null,
-
-                text:
-                    "Проведите пальцем по снегу и соедините звёзды.",
-
-                position: "center"
-            }
-        ]
-    },
-
-
-    12: {
-        title: "Новое созвездие",
-        task: "Завершите рисунок созвездия.",
-        location: "Звёздное небо",
-
-        characters: ["starki", "sugar", "lumi"],
-
-        star: false,
-
-        scenes: [
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Оно двигается!",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Звёзды не ломались.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Луми",
-                character: "lumi",
-
-                text:
-                    "Они просто искали новое место.",
+            narrate("Его окно распахнулось со свистящим звуком, и в комнате стала опускаться температура."),
 
-                position: "right"
-            }
-        ]
-    },
+            narrate("На подоконнике стоял..."),
 
+            say("Привет!", "Шугар", "sugar", "happy", "right"),
 
-    13: {
-        title: "Новое место",
-        task: "Посмотрите, каким стало созвездие.",
-        location: "Ночное небо",
+            say("Салют?..", "Старки", "starki", "surprised", "left"),
 
-        characters: ["berry", "sinna", "mint"],
+            narrate("Это был Шугар. Давний друг Старки из праздничного созвездия. А когда он внезапно появлялся, это означало только одно..."),
 
-        star: false,
+            say("Ого, а что ты тут делаешь?", "Шугар", "sugar", "curious", "right"),
 
-        scenes: [
-            {
-                speaker: "Берри",
-                character: "berry",
-
-                text:
-                    "Оно другое!",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Синна",
-                character: "sinna",
-
-                text:
-                    "Но красивое.",
-
-                position: "right"
-            },
-
-            {
-                speaker: "Минт",
-                character: "mint",
-
-                text:
-                    "Хм. Не самое ужасное изменение.",
-
-                position: "left"
-            }
-        ]
-    },
-
-
-    14: {
-        title: "Перед рассветом",
-        task: "Проведите последний вечер вместе.",
-        location: "Зимний лагерь",
-
-        characters: ["starki", "sugar", "berry", "lumi"],
-
-        star: false,
-
-        scenes: [
-            {
-                speaker: "Шугар",
-                character: "sugar",
-
-                text:
-                    "Получается, мы всё это время искали не потерянные звёзды?",
-
-                position: "right"
-            },
+            narrate("Шугар тут же потянулся к ёлочке на столе Старкиссса."),
 
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Получается, мы помогли им найти новое место.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Берри",
-                character: "berry",
-
-                text:
-                    "Тогда это тоже можно считать приключением!",
-
-                position: "right"
-            }
-        ]
-    },
-
-
-    15: {
-        title: "Спасибо за путешествие",
-        task: "Завершите путешествие.",
-        location: "Новое созвездие",
+            say("Осторожнее!", "Старки", "starki", "worried", "left"),
 
-        characters: ["starki", "sugar", "berry", "lumi", "sinna", "mint"],
+            say("Давай проясним. Шугар, зачем ты здесь?", "Старки", "starki", "serious", "left"),
 
-        star: false,
+            say("Я?.. Э-э-э... А, точно!", "Шугар", "sugar", "confused", "right"),
 
-        final: true,
+            say("Праздничное созвездие ПРОПАЛО!!", "Шугар", "sugar", "scared", "right"),
 
-        scenes: [
-            {
-                speaker: "Старки",
-                character: "starki",
-
-                text:
-                    "Кажется, всё закончилось.",
-
-                position: "left"
-            },
-
-            {
-                speaker: "Шугар",
-                character: "sugar",
+            say("Прям пропало?..", "Старки", "starki", "surprised", "left"),
 
-                text:
-                    "А мне кажется, что это только начало.",
+            say("ДА!! А без него не будет праздника, понимаешь?!", "Шугар", "sugar", "scared", "right"),
 
-                position: "right"
-            },
+            say("Кто-то знает об этом?", "Старки", "starki", "serious", "left"),
 
-            {
-                speaker: "Берри",
-                character: "berry",
+            say("Нет, даже Панни... Старки! Я не знаю, что со мной сделают, если оно не вернётся!!", "Шугар", "sugar", "worried", "right"),
 
-                text:
-                    "Смотрите! Новое созвездие!",
+            say("Мне конец!", "Шугар", "sugar", "worried", "right"),
 
-                position: "left"
-            },
+            say("Я же ответственный за него!", "Шугар", "sugar", "scared", "right"),
 
-            {
-                speaker: "Луми",
-                character: "lumi",
+            say("Так, Шугар... Успокойся. Ладно, я помогу тебе, только не смотри на меня так...", "Старки", "starki", "serious", "left"),
 
-                text:
-                    "Оно будет напоминать вам об этом путешествии.",
+            say("ПРАВДА?! Точно? Ты честно-честно мне поможешь?", "Шугар", "sugar", "curious", "right"),
 
-                position: "right"
-            },
+            say("Вздох.", "Старки", "starki", "worried", "left"),
 
-            {
-                speaker: "Старки",
-                character: "starki",
+            say("...Да...", "Старки", "starki", "worried", "left"),
 
-                text:
-                    "Спасибо, что отправились с нами.",
+            narrate("Шугар чуть не задушил его в объятиях."),
 
-                position: "left"
-            },
+            say("Всё, всё, хватит, иначе я передумаю...", "Старки", "starki", "annoyed", "left"),
 
             {
-                speaker: "Системное сообщение",
-                character: null,
-
-                text:
-                    "Путешествие завершено. ✨",
-
-                position: "center"
+                type: "choice",
+                text: "Отправиться на поиски?"
             }
         ]
     }
-
 };
-
 
 /* =========================================================
    CHARACTER FILES
    ========================================================= */
 
 const characterImages = {
-
-    starki:
-        "event/characters/starki.png",
-
-    sugar:
-        "event/characters/sugar.png",
-
-    berry:
-        "event/characters/berry.png",
-
-    lumi:
-        "event/characters/lumi.png",
-
-    sinna:
-        "event/characters/sinna.png",
-
-    mint:
-        "event/characters/mint.png",
-
-    frosty:
-        "event/characters/frosty.png"
-
+    starki: "event/characters/starki.png",
+    sugar: "event/characters/sugar.png",
+    berry: "event/characters/berry.png",
+    lumi: "event/characters/lumi.png",
+    sinna: "event/characters/sinna.png",
+    mint: "event/characters/mint.png",
+    frosty: "event/characters/frosty.png"
 };
-
 
 /* =========================================================
    DOM
    ========================================================= */
 
-const dayNumber =
-    document.getElementById("dayNumber");
+const dayNumber = document.getElementById("dayNumber");
+const dayTask = document.getElementById("dayTask");
+const progressFill = document.getElementById("progressFill");
 
-const dayTask =
-    document.getElementById("dayTask");
+const sceneBackground = document.getElementById("sceneBackground");
 
-const progressFill =
-    document.getElementById("progressFill");
+const characterLeft = document.getElementById("characterLeft");
+const characterRight = document.getElementById("characterRight");
 
-const sceneBackground =
-    document.getElementById("sceneBackground");
+const characterLeftImage = document.getElementById("characterLeftImage");
+const characterRightImage = document.getElementById("characterRightImage");
 
-const characterLeft =
-    document.getElementById("characterLeft");
+const storyMessage = document.getElementById("storyMessage");
+const speaker = document.getElementById("speaker");
+const dialogue = document.getElementById("dialogue");
 
-const characterRight =
-    document.getElementById("characterRight");
+const nextButton = document.getElementById("nextButton");
+const backButton = document.getElementById("backButton");
 
-const characterLeftImage =
-    document.getElementById("characterLeftImage");
+const startScreen = document.getElementById("startScreen");
+const nicknameInput = document.getElementById("nicknameInput");
+const startButton = document.getElementById("startButton");
 
-const characterRightImage =
-    document.getElementById("characterRightImage");
+const chapterComplete = document.getElementById("chapterComplete");
+const completeTitle = document.getElementById("completeTitle");
+const completeText = document.getElementById("completeText");
+const completeButton = document.getElementById("completeButton");
 
-const storyMessage =
-    document.getElementById("storyMessage");
+const storyStars = document.getElementById("storyStars");
+const secretStars = document.getElementById("secretStars");
 
-const speaker =
-    document.getElementById("speaker");
+const mapOverlay = document.getElementById("mapOverlay");
+const journalOverlay = document.getElementById("journalOverlay");
 
-const dialogue =
-    document.getElementById("dialogue");
+const mapButton = document.getElementById("mapButton");
+const journalButton = document.getElementById("journalButton");
 
-const nextButton =
-    document.getElementById("nextButton");
+const closeMap = document.getElementById("closeMap");
+const closeJournal = document.getElementById("closeJournal");
 
-const backButton =
-    document.getElementById("backButton");
+const map = document.getElementById("map");
+const journalList = document.getElementById("journalList");
 
-const startScreen =
-    document.getElementById("startScreen");
-
-const nicknameInput =
-    document.getElementById("nicknameInput");
-
-const startButton =
-    document.getElementById("startButton");
-
-const chapterComplete =
-    document.getElementById("chapterComplete");
-
-const completeTitle =
-    document.getElementById("completeTitle");
-
-const completeText =
-    document.getElementById("completeText");
-
-const completeButton =
-    document.getElementById("completeButton");
-
-const storyStars =
-    document.getElementById("storyStars");
-
-const secretStars =
-    document.getElementById("secretStars");
-
-const mapOverlay =
-    document.getElementById("mapOverlay");
-
-const journalOverlay =
-    document.getElementById("journalOverlay");
-
-const mapButton =
-    document.getElementById("mapButton");
-
-const journalButton =
-    document.getElementById("journalButton");
-
-const closeMap =
-    document.getElementById("closeMap");
-
-const closeJournal =
-    document.getElementById("closeJournal");
-
-const map =
-    document.getElementById("map");
-
-const journalList =
-    document.getElementById("journalList");
-
-const testPanel =
-    document.getElementById("testPanel");
-
-const testDaySelect =
-    document.getElementById("testDaySelect");
-
-const testDayButton =
-    document.getElementById("testDayButton");
-
-const resetButton =
-    document.getElementById("resetButton");
-
+const testPanel = document.getElementById("testPanel");
+const testDaySelect = document.getElementById("testDaySelect");
+const testDayButton = document.getElementById("testDayButton");
+const resetButton = document.getElementById("resetButton");
 
 /* =========================================================
    GAME STATE
    ========================================================= */
 
 let currentDay = 1;
-
 let currentSceneIndex = 0;
-
 let playerNickname = "";
 
 let completedDays = [];
-
 let foundStoryStars = [];
-
 let foundSecretStars = [];
-
 
 /* =========================================================
    LOCAL STORAGE
    ========================================================= */
 
 function saveGame() {
-
     const saveData = {
-
-        nickname:
-            playerNickname,
-
-        completedDays:
-            completedDays,
-
-        storyStars:
-            foundStoryStars,
-
-        secretStars:
-            foundSecretStars
+        nickname: playerNickname,
+        completedDays: completedDays,
+        storyStars: foundStoryStars,
+        secretStars: foundSecretStars
     };
 
     localStorage.setItem(
@@ -1323,10 +342,8 @@ function saveGame() {
     );
 }
 
-
 function loadGame() {
-
-    const saved =
+        const saved =
         localStorage.getItem(
             "starkisss_newyear26"
         );
@@ -1336,24 +353,14 @@ function loadGame() {
     }
 
     try {
+        const data = JSON.parse(saved);
 
-        const data =
-            JSON.parse(saved);
-
-        playerNickname =
-            data.nickname || "";
-
-        completedDays =
-            data.completedDays || [];
-
-        foundStoryStars =
-            data.storyStars || [];
-
-        foundSecretStars =
-            data.secretStars || [];
+        playerNickname = data.nickname || "";
+        completedDays = data.completedDays || [];
+        foundStoryStars = data.storyStars || [];
+        foundSecretStars = data.secretStars || [];
 
     } catch (error) {
-
         console.error(
             "Не удалось загрузить сохранение:",
             error
@@ -1366,141 +373,92 @@ function loadGame() {
    ========================================================= */
 
 function isDayUnlockedByDate(day) {
-    // Тестировщики могут открывать любые дни
     if (DEV_MODE) {
         return true;
     }
 
-    // Текущая дата без учёта времени
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    // День 1 — 1 декабря, день 2 — 2 декабря и т. д.
     const unlockDate = new Date(2026, 11, day);
     unlockDate.setHours(0, 0, 0, 0);
 
     return today >= unlockDate;
 }
 
-
 /* =========================================================
    START
    ========================================================= */
 
 function startGame() {
-
-    const enteredName =
-        nicknameInput.value.trim();
+    const enteredName = nicknameInput.value.trim();
 
     if (!enteredName) {
-
         nicknameInput.focus();
-
-        nicknameInput.placeholder =
-            "Сначала введи никнейм ⭐";
-
+        nicknameInput.placeholder = "Сначала введи никнейм ⭐";
         return;
     }
 
-    playerNickname =
-        enteredName;
-
+    playerNickname = enteredName;
     saveGame();
 
     startScreen.classList.add("hidden");
 
     currentDay = 1;
-
     loadDay(currentDay);
 }
-
 
 /* =========================================================
    LOAD DAY
    ========================================================= */
 
-
 function loadDay(day) {
-
     const story = storyDays[day];
 
     if (!story) {
         return;
     }
 
-    // Не разрешаем открывать будущие дни раньше срока
     if (!isDayUnlockedByDate(day)) {
-        alert(
-            `⭐ Этот день откроется ${day} декабря 2026 года!`
-        );
+        alert(`⭐ Этот день откроется ${day} декабря 2026 года!`);
         return;
     }
 
-
-    currentDay =
-        day;
-
-    currentSceneIndex =
-        0;
+    currentDay = day;
+    currentSceneIndex = 0;
 
     chapterComplete.classList.add("hidden");
-
     nextButton.classList.remove("hidden");
 
     updateHeader();
-
     updateBackground(story.location);
-
     showScene();
-
     updateCounters();
-
     updateMap();
-
     updateJournal();
-
     saveGame();
 }
-
 
 /* =========================================================
    HEADER
    ========================================================= */
 
 function updateHeader() {
+    const story = storyDays[currentDay];
 
-    const story =
-        storyDays[currentDay];
+    dayNumber.textContent = `⭐ ДЕНЬ ${currentDay} / 15`;
+    dayTask.textContent = `Задача: ${story.task}`;
 
-    dayNumber.textContent =
-        `⭐ ДЕНЬ ${currentDay} / 15`;
-
-    dayTask.textContent =
-        `Задача: ${story.task}`;
-
-    const progress =
-        (currentDay / 15) * 100;
-
-    progressFill.style.width =
-        `${progress}%`;
+    const progress = (currentDay / 15) * 100;
+    progressFill.style.width = `${progress}%`;
 }
-
 
 /* =========================================================
    BACKGROUND
    ========================================================= */
 
 function updateBackground(location) {
-
-    /*
-       Пока здесь только временный градиент.
-
-       Потом мы заменим это на настоящие
-       изображения фонов.
-    */
-
     const backgrounds = {
-
         "Мастерская Старки":
             "linear-gradient(180deg, #25386e, #171f45)",
 
@@ -1546,163 +504,111 @@ function updateBackground(location) {
         "linear-gradient(180deg, #263a78, #182652)";
 }
 
-
 /* =========================================================
    SHOW SCENE
    ========================================================= */
 
 function showScene() {
-
-    const story =
-        storyDays[currentDay];
-
-    const scene =
-        story.scenes[currentSceneIndex];
+    const story = storyDays[currentDay];
+    const scene = story.scenes[currentSceneIndex];
 
     if (!scene) {
         finishDay();
         return;
     }
 
-    speaker.textContent =
-        scene.speaker;
+    const isNarration = scene.type === "narration";
 
-    dialogue.textContent =
-        scene.text;
+    speaker.textContent = scene.speaker || "";
+    speaker.classList.toggle("hidden", isNarration);
 
+    dialogue.textContent = scene.text;
 
-    /*
-       Персонажи
-    */
+    storyMessage.classList.toggle("narration", isNarration);
 
     hideCharacters();
 
+    if (scene.character && scene.position) {
+        const baseImage = characterImages[scene.character];
 
-    if (scene.character) {
+        if (baseImage) {
+            const emotionImage = scene.emotion
+                ? baseImage.replace(".png", `_${scene.emotion}.png`)
+                : baseImage;
 
-        const image =
-            characterImages[
-                scene.character
-            ];
+            let targetCharacter;
+            let targetImage;
 
-        if (scene.position === "left") {
+            if (scene.position === "left") {
+                targetCharacter = characterLeft;
+                targetImage = characterLeftImage;
+            } else if (scene.position === "right") {
+                targetCharacter = characterRight;
+                targetImage = characterRightImage;
+            }
 
-            characterLeftImage.src =
-                image;
+            if (targetCharacter && targetImage) {
+                targetImage.onerror = () => {
+                    targetImage.onerror = null;
+                    targetImage.src = baseImage;
+                };
 
-            characterLeftImage.alt =
-                scene.character;
+                targetImage.src = emotionImage;
+                targetImage.alt = `${scene.character} — ${scene.emotion || "обычное выражение"}`;
 
-            characterLeft.classList.remove(
-                "hidden"
-            );
-
-        } else if (
-            scene.position === "right"
-        ) {
-
-            characterRightImage.src =
-                image;
-
-            characterRightImage.alt =
-                scene.character;
-
-            characterRight.classList.remove(
-                "hidden"
-            );
+                targetCharacter.classList.remove("hidden");
+            }
         }
     }
 
+    storyMessage.classList.remove("hidden");
 
-    storyMessage.classList.remove(
-        "hidden"
-    );
-
-/*
-   Кнопка "Назад"
-*/
-
-if (currentSceneIndex > 0) {
-
-    backButton.classList.remove(
-        "hidden"
-    );
-
-} else {
-
-    backButton.classList.add(
-        "hidden"
-    );
-}
-    /*
-       Последняя сцена
-    */
-
-    if (
-        currentSceneIndex >=
-        story.scenes.length - 1
-    ) {
-
-        nextButton.textContent =
-            story.final
-                ? "Завершить ✨"
-                : "Завершить день ⭐";
-
+    if (currentSceneIndex > 0) {
+        backButton.classList.remove("hidden");
     } else {
+        backButton.classList.add("hidden");
+    }
 
-        nextButton.textContent =
-            "Далее →";
+    if (scene.type === "choice") {
+        nextButton.textContent = scene.text;
+    } else if (currentSceneIndex >= story.scenes.length - 1) {
+        nextButton.textContent = "Завершить день ⭐";
+    } else {
+        nextButton.textContent = "Далее →";
     }
 }
-
 
 /* =========================================================
    HIDE CHARACTERS
    ========================================================= */
 
 function hideCharacters() {
-
-    characterLeft.classList.add(
-        "hidden"
-    );
-
-    characterRight.classList.add(
-        "hidden"
-    );
+    characterLeft.classList.add("hidden");
+    characterRight.classList.add("hidden");
 }
-
 
 /* =========================================================
    NEXT
    ========================================================= */
 
 function nextScene() {
+    const story = storyDays[currentDay];
 
-    const story =
-        storyDays[currentDay];
-
-    if (
-        currentSceneIndex <
-        story.scenes.length - 1
-    ) {
-
+    if (currentSceneIndex < story.scenes.length - 1) {
         currentSceneIndex++;
-
         showScene();
-
         return;
     }
 
     finishDay();
 }
-function previousScene() {
 
+function previousScene() {
     if (currentSceneIndex <= 0) {
         return;
     }
 
     currentSceneIndex--;
-
     showScene();
 }
 
@@ -1711,159 +617,79 @@ function previousScene() {
    ========================================================= */
 
 function finishDay() {
+    const story = storyDays[currentDay];
 
-    const story =
-        storyDays[currentDay];
-
-
-    if (
-        !completedDays.includes(
-            currentDay
-        )
-    ) {
-
-        completedDays.push(
-            currentDay
-        );
+    if (!completedDays.includes(currentDay)) {
+        completedDays.push(currentDay);
     }
-
-
-    /*
-       Засчитываем сюжетную звезду,
-       если она предусмотрена этим днём.
-    */
 
     if (
         story.star &&
-        !foundStoryStars.includes(
-            currentDay
-        )
+        !foundStoryStars.includes(currentDay)
     ) {
-
-        foundStoryStars.push(
-            currentDay
-        );
+        foundStoryStars.push(currentDay);
     }
 
-
     saveGame();
-
     updateCounters();
 
-
-    nextButton.classList.add(
-        "hidden"
-    );
-
-
-    chapterComplete.classList.remove(
-        "hidden"
-    );
-
+    nextButton.classList.add("hidden");
+    chapterComplete.classList.remove("hidden");
 
     if (story.final) {
-
-        completeTitle.textContent =
-            "✨ Путешествие завершено!";
-
-        completeText.textContent =
-            `Спасибо за участие, ${playerNickname}!`;
-
-        completeButton.textContent =
-            "Посмотреть финал";
-
+        completeTitle.textContent = "✨ Путешествие завершено!";
+        completeText.textContent = `Спасибо за участие, ${playerNickname}!`;
+        completeButton.textContent = "Посмотреть финал";
     } else {
-
-        completeTitle.textContent =
-            `⭐ День ${currentDay} завершён!`;
+        completeTitle.textContent = `⭐ День ${currentDay} завершён!`;
 
         if (currentDay < 15) {
-
             completeText.textContent =
-                "Продолжение путешествия уже совсем скоро...";
+                story.endText || "Возвращайтесь завтра за продолжением истории!";
 
-            completeButton.textContent =
-                "Вернуться";
-
+            completeButton.textContent = "Вернуться на карту ✨";
         } else {
-
-            completeText.textContent =
-                "Спасибо за путешествие!";
-
-            completeButton.textContent =
-                "Закрыть";
-
+            completeText.textContent = "Спасибо за путешествие!";
+            completeButton.textContent = "Закрыть";
         }
     }
 }
 
-
 /* =========================================================
    COMPLETE BUTTON
    ========================================================= */
-
-
-function continueAfterChapter() {
+   function continueAfterChapter() {
     chapterComplete.classList.add("hidden");
 
-    if (currentDay >= 15) {
-        return;
+    const gameScreen = document.getElementById("gameScreen");
+    const islandHome = document.getElementById("islandHome");
+
+    if (gameScreen) {
+        gameScreen.classList.add("hidden");
     }
 
-    const nextDay = currentDay + 1;
-
-    // В режиме тестировщика можно переходить сразу.
-    if (DEV_MODE) {
-        loadDay(nextDay);
-        return;
+    if (islandHome) {
+        islandHome.classList.remove("hidden");
     }
-
-    // В обычном режиме проверяем дату открытия дня.
-    const today = new Date();
-    const eventStart = new Date(2026, 11, 1);
-    const unlockDate = new Date(2026, 11, nextDay);
-
-    today.setHours(0, 0, 0, 0);
-
-    if (today < eventStart || today < unlockDate) {
-        completeText.textContent =
-            `День ${nextDay} откроется ${nextDay} декабря! ⭐`;
-
-        completeButton.textContent = "Вернуться";
-        chapterComplete.classList.remove("hidden");
-        return;
-    }
-
-    loadDay(nextDay);
 }
-
-
 
 /* =========================================================
    COUNTERS
    ========================================================= */
 
 function updateCounters() {
-
-    storyStars.textContent =
-        foundStoryStars.length;
-
-    secretStars.textContent =
-        foundSecretStars.length;
+    storyStars.textContent = foundStoryStars.length;
+    secretStars.textContent = foundSecretStars.length;
 }
-
-
 
 /* =========================================================
    MAP
    ========================================================= */
 
 function updateMap() {
-
     map.innerHTML = "";
 
     for (let day = 1; day <= 15; day++) {
-
         const item = document.createElement("div");
         item.className = "map-day";
 
@@ -1875,17 +701,14 @@ function updateMap() {
 
         const unlocked = isDayUnlockedByDate(day);
 
-        // Пройденный день
         if (completedDays.includes(day)) {
             item.classList.add("completed");
         }
 
-        // Текущий день
         if (day === currentDay) {
             item.classList.add("current");
         }
 
-        // Ещё не открытый день
         if (!unlocked) {
             item.classList.add("locked");
         }
@@ -1903,285 +726,158 @@ function updateMap() {
                 ${unlocked ? star : "🔒"}
             </span>
 
-            <strong>
-                День ${day}
-            </strong>
+            <strong>День ${day}</strong>
 
             <br>
 
-            <small>
-                ${story.title}
-            </small>
+            <small>${story.title}</small>
 
             <br>
 
-            <small class="map-status">
-                ${status}
-            </small>
+            <small class="map-status">${status}</small>
         `;
 
         map.appendChild(item);
     }
 }
 
-
-
 /* =========================================================
    JOURNAL
    ========================================================= */
 
 function updateJournal() {
-
     journalList.innerHTML = "";
 
-    for (
-        let day = 1;
-        day <= 15;
-        day++
-    ) {
+    for (let day = 1; day <= 15; day++) {
+        const story = storyDays[day];
 
-        const story =
-            storyDays[day];
+        const item = document.createElement("div");
 
-        const item =
-            document.createElement("div");
+        if (!story) {
+            item.className = "journal-entry locked";
+            item.innerHTML = `🔒 День ${day}<br><small>Продолжение скоро появится.</small>`;
+            journalList.appendChild(item);
+            continue;
+        }
 
+        const completed = completedDays.includes(day);
 
-        const completed =
-            completedDays.includes(day);
-
-
-        item.className =
-            "journal-entry";
-
+        item.className = "journal-entry";
 
         if (completed) {
-
-            item.classList.add(
-                "completed"
-            );
+            item.classList.add("completed");
 
             item.innerHTML = `
                 <strong>
-                    ⭐ День ${day} —
-                    ${story.title}
+                    ⭐ День ${day} — ${story.title}
                 </strong>
 
                 <br>
 
-                <small>
-                    ${story.task}
-                </small>
+                <small>${story.task}</small>
             `;
-
         } else {
-
-            item.classList.add(
-                "locked"
-            );
+            item.classList.add("locked");
 
             item.innerHTML = `
                 🔒 День ${day}
                 <br>
-                <small>
-                    Эта глава ещё не открыта.
-                </small>
+                <small>Эта глава ещё не открыта.</small>
             `;
         }
-
 
         journalList.appendChild(item);
     }
 }
-
 
 /* =========================================================
    TEST MODE
    ========================================================= */
 
 function setupTestMode() {
-
-    // Если DEV MODE выключен —
-    // панель полностью скрыта
     if (!DEV_MODE) {
-
         testPanel.classList.add("hidden");
-
         return;
     }
 
-
-    // DEV MODE включён —
-    // показываем панель
     testPanel.classList.remove("hidden");
-
-
-    // Очищаем старые варианты,
-    // чтобы они не дублировались
     testDaySelect.innerHTML = "";
 
+    for (let day = 1; day <= 15; day++) {
+        const option = document.createElement("option");
 
-    // Создаём выбор всех 15 дней
-    for (
-        let day = 1;
-        day <= 15;
-        day++
-    ) {
+        option.value = day;
+        option.textContent = `День ${day}`;
 
-        const option =
-            document.createElement("option");
-
-        option.value =
-            day;
-
-        option.textContent =
-            `День ${day}`;
-
-        testDaySelect.appendChild(
-            option
-        );
+        testDaySelect.appendChild(option);
     }
 
-
-    // Выбираем текущий день
-    testDaySelect.value =
-        currentDay;
+    testDaySelect.value = currentDay;
 }
-
 
 /* =========================================================
    RESET
    ========================================================= */
 
 function resetGame() {
-
-    const confirmed =
-        confirm(
-            "Сбросить весь прогресс события?"
-        );
+    const confirmed = confirm(
+        "Сбросить весь прогресс события?"
+    );
 
     if (!confirmed) {
         return;
     }
 
-    localStorage.removeItem(
-        "starkisss_newyear26"
-    );
-
+    localStorage.removeItem("starkisss_newyear26");
     location.reload();
 }
-
 
 /* =========================================================
    MAP / JOURNAL BUTTONS
    ========================================================= */
 
-mapButton.addEventListener(
-    "click",
-    () => {
+mapButton.addEventListener("click", () => {
+    updateMap();
+    mapOverlay.classList.remove("hidden");
+});
 
-        updateMap();
+journalButton.addEventListener("click", () => {
+    updateJournal();
+    journalOverlay.classList.remove("hidden");
+});
 
-        mapOverlay.classList.remove(
-            "hidden"
-        );
-    }
-);
+closeMap.addEventListener("click", () => {
+    mapOverlay.classList.add("hidden");
+});
 
-
-journalButton.addEventListener(
-    "click",
-    () => {
-
-        updateJournal();
-
-        journalOverlay.classList.remove(
-            "hidden"
-        );
-    }
-);
-
-
-closeMap.addEventListener(
-    "click",
-    () => {
-
-        mapOverlay.classList.add(
-            "hidden"
-        );
-    }
-);
-
-
-closeJournal.addEventListener(
-    "click",
-    () => {
-
-        journalOverlay.classList.add(
-            "hidden"
-        );
-    }
-);
-
+closeJournal.addEventListener("click", () => {
+    journalOverlay.classList.add("hidden");
+});
 
 /* =========================================================
    BUTTON EVENTS
    ========================================================= */
 
-startButton.addEventListener(
-    "click",
-    startGame
-);
+startButton.addEventListener("click", startGame);
 
-
-nicknameInput.addEventListener(
-    "keydown",
-    event => {
-
-        if (
-            event.key === "Enter"
-        ) {
-
-            startGame();
-        }
+nicknameInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        startGame();
     }
-);
+});
 
+nextButton.addEventListener("click", nextScene);
 
-nextButton.addEventListener(
-    "click",
-    nextScene
-);
-backButton.addEventListener(
-    "click",
-    previousScene
-);
+backButton.addEventListener("click", previousScene);
 
-completeButton.addEventListener(
-    "click",
-    continueAfterChapter
-);
+completeButton.addEventListener("click", continueAfterChapter);
 
+testDayButton.addEventListener("click", () => {
+    const day = Number(testDaySelect.value);
+    loadDay(day);
+});
 
-testDayButton.addEventListener(
-    "click",
-    () => {
-
-        const day =
-            Number(
-                testDaySelect.value
-            );
-
-        loadDay(day);
-    }
-);
-
-
-resetButton.addEventListener(
-    "click",
-    resetGame
-);
-
+resetButton.addEventListener("click", resetGame);
 
 /* =========================================================
    INIT
@@ -2197,29 +893,11 @@ updateMap();
 
 updateJournal();
 
-
-/*
-   Если игрок уже вводил никнейм,
-   не заставляем вводить его заново.
-*/
-
 if (playerNickname) {
-
-    nicknameInput.value =
-        playerNickname;
+    nicknameInput.value = playerNickname;
 }
 
-
-/*
-   Пока показываем стартовый экран.
-
-   После нажатия "Начать"
-   откроется День 1.
-*/
-
-console.log(
-    "⭐ Starkisss Shop New Year 2026 loaded!"
-);
+console.log("⭐ Starkisss Shop New Year 2026 loaded!");
 
 /* =========================================================
    ПЕРЕХОДЫ С КАРТЫ ОСТРОВОВ
@@ -2227,6 +905,7 @@ console.log(
 
 const islandHomeScreen = document.getElementById("islandHome");
 const gameScreen = document.getElementById("gameScreen");
+
 const workshopIslandButton = document.getElementById("workshopIsland");
 const winterForestIslandButton = document.getElementById("winterForestIsland");
 

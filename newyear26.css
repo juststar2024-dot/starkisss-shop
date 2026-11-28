@@ -1568,3 +1568,21 @@ body {
         animation: none;
     }
 }
+
+/* ================= НОВЕЛЛА: ПОВЕСТВОВАНИЕ ================= */
+
+.story-message.narration {
+    background: rgba(13, 20, 48, 0.82);
+    border-color: rgba(190, 210, 255, 0.25);
+    text-align: center;
+}
+
+.story-message.narration .dialogue {
+    color: #e0e8ff;
+    font-style: italic;
+    font-size: 17px;
+}
+
+.story-message.narration .speaker {
+    display: none;
+}

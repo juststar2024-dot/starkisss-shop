@@ -69,7 +69,9 @@ function showDashboard() {
     adminDashboard.hidden = false;
 
     loadProducts();
+    loadGiveawayParticipants();
 }
+
 
 
 // =========================================
@@ -2021,6 +2023,302 @@ async function deleteProduct(id) {
     await loadProducts();
 
 }
+// =========================================
+// РОЗЫГРЫШ — УПРАВЛЕНИЕ УЧАСТНИКАМИ
+// =========================================
+
+const giveawayForm = document.getElementById("giveawayForm");
+const giveawayNickname = document.getElementById("giveawayNickname");
+const giveawayTickets = document.getElementById("giveawayTickets");
+const giveawayAdminMessage = document.getElementById("giveawayAdminMessage");
+const giveawayAdminList = document.getElementById("giveawayAdminList");
+
+
+// Сообщения в блоке розыгрыша
+
+function showGiveawayMessage(message, isError = false) {
+
+    giveawayAdminMessage.textContent = message;
+
+    giveawayAdminMessage.style.color =
+        isError ? "#d9534f" : "#4b9b65";
+
+}
+
+
+// Загрузка участников
+
+async function loadGiveawayParticipants() {
+
+    giveawayAdminList.textContent = "Загружаем участников...";
+
+    const { data, error } = await supabaseClient
+        .from("giveaway_participants")
+        .select("*")
+        .order("tickets", { ascending: false })
+        .order("nickname", { ascending: true });
+
+    if (error) {
+
+        console.error("Ошибка загрузки участников:", error);
+
+        giveawayAdminList.textContent =
+            "Не удалось загрузить участников: " + error.message;
+
+        return;
+    }
+
+    renderGiveawayParticipants(data || []);
+
+}
+
+
+// Отрисовка списка
+
+function renderGiveawayParticipants(participants) {
+
+    giveawayAdminList.replaceChildren();
+
+    if (participants.length === 0) {
+
+        const emptyMessage = document.createElement("p");
+
+        emptyMessage.textContent =
+            "Пока участников нет. Добавь первого выше!";
+
+        giveawayAdminList.appendChild(emptyMessage);
+
+        return;
+    }
+
+
+    participants.forEach((participant) => {
+
+        const item = document.createElement("div");
+
+        item.className = "giveaway-admin-item";
+
+
+        const nicknameInput = document.createElement("input");
+
+        nicknameInput.type = "text";
+        nicknameInput.value = participant.nickname;
+        nicknameInput.maxLength = 50;
+        nicknameInput.placeholder = "Никнейм";
+
+
+        const ticketsInput = document.createElement("input");
+
+        ticketsInput.type = "number";
+        ticketsInput.value = participant.tickets;
+        ticketsInput.min = "0";
+        ticketsInput.step = "1";
+        ticketsInput.placeholder = "Билетики";
+
+
+        const saveButton = document.createElement("button");
+
+        saveButton.type = "button";
+        saveButton.textContent = "Сохранить";
+        saveButton.className = "admin-main-button";
+
+
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+        deleteButton.textContent = "Удалить";
+        deleteButton.className = "admin-cancel-button";
+
+
+        // Сохранение изменений
+
+        saveButton.addEventListener("click", async () => {
+
+            const nickname = nicknameInput.value.trim();
+            const tickets = Number(ticketsInput.value);
+
+            if (!nickname) {
+
+                alert("Введи никнейм участника.");
+
+                return;
+            }
+
+            if (
+                ticketsInput.value.trim() === "" ||
+                !Number.isInteger(tickets) ||
+                tickets < 0
+            ) {
+
+                alert("Количество билетиков должно быть целым числом от 0.");
+
+                return;
+            }
+
+
+            saveButton.disabled = true;
+            saveButton.textContent = "Сохраняем...";
+
+
+            const { error } = await supabaseClient
+                .from("giveaway_participants")
+                .update({
+                    nickname: nickname,
+                    tickets: tickets
+                })
+                .eq("id", participant.id);
+
+
+            if (error) {
+
+                console.error(error);
+
+                alert("Не удалось сохранить изменения: " + error.message);
+
+                saveButton.disabled = false;
+                saveButton.textContent = "Сохранить";
+
+                return;
+            }
+
+
+            showGiveawayMessage("Изменения сохранены!");
+
+            await loadGiveawayParticipants();
+
+        });
+
+
+        // Удаление участника
+
+        deleteButton.addEventListener("click", async () => {
+
+            const confirmed = confirm(
+                `Удалить участника «${participant.nickname}»?`
+            );
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            deleteButton.disabled = true;
+            deleteButton.textContent = "Удаляем...";
+
+
+            const { error } = await supabaseClient
+                .from("giveaway_participants")
+                .delete()
+                .eq("id", participant.id);
+
+
+            if (error) {
+
+                console.error(error);
+
+                alert("Не удалось удалить участника: " + error.message);
+
+                deleteButton.disabled = false;
+                deleteButton.textContent = "Удалить";
+
+                return;
+            }
+
+
+            showGiveawayMessage("Участник удалён.");
+
+            await loadGiveawayParticipants();
+
+        });
+
+
+        item.appendChild(nicknameInput);
+        item.appendChild(ticketsInput);
+        item.appendChild(saveButton);
+        item.appendChild(deleteButton);
+
+        giveawayAdminList.appendChild(item);
+
+    });
+
+}
+
+
+// Добавление нового участника
+
+giveawayForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const nickname = giveawayNickname.value.trim();
+    const tickets = Number(giveawayTickets.value);
+
+
+    if (!nickname) {
+
+        showGiveawayMessage("Введи никнейм участника.", true);
+
+        return;
+    }
+
+    if (
+        giveawayTickets.value.trim() === "" ||
+        !Number.isInteger(tickets) ||
+        tickets < 0
+    ) {
+
+        showGiveawayMessage(
+            "Количество билетиков должно быть целым числом от 0.",
+            true
+        );
+
+        return;
+    }
+
+
+    const submitButton = giveawayForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Добавляем...";
+
+
+    const { error } = await supabaseClient
+        .from("giveaway_participants")
+        .insert({
+            nickname: nickname,
+            tickets: tickets
+        });
+
+
+    if (error) {
+
+        console.error(error);
+
+        showGiveawayMessage(
+            "Не удалось добавить участника: " + error.message,
+            true
+        );
+
+        submitButton.disabled = false;
+        submitButton.textContent = "✦ Добавить участника";
+
+        return;
+    }
+
+
+    giveawayForm.reset();
+    giveawayTickets.value = 1;
+
+    showGiveawayMessage("Участник успешно добавлен!");
+
+    submitButton.disabled = false;
+    submitButton.textContent = "✦ Добавить участника";
+
+    await loadGiveawayParticipants();
+
+});
 // =========================================
 // START
 // =========================================

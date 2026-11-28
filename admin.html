@@ -564,6 +564,53 @@
 
 </section>
 
+<!-- =========================
+     РОЗЫГРЫШ
+========================== -->
+
+<section class="admin-products-section giveaway-admin">
+
+    <h2>🎟️ Управление розыгрышем</h2>
+
+    <p>
+        Добавляй покупателей и указывай количество их билетиков.
+    </p>
+
+    <form id="giveawayForm" class="admin-form">
+
+        <label for="giveawayNickname">Никнейм участника</label>
+        <input
+            type="text"
+            id="giveawayNickname"
+            placeholder="Например, StarUser"
+            maxlength="50"
+            required
+        >
+
+        <label for="giveawayTickets">Количество билетиков</label>
+        <input
+            type="number"
+            id="giveawayTickets"
+            value="1"
+            min="0"
+            step="1"
+            required
+        >
+
+        <button type="submit" class="admin-main-button">
+            ✦ Добавить участника
+        </button>
+
+    </form>
+
+    <p id="giveawayAdminMessage"></p>
+
+    <div id="giveawayAdminList">
+        <p class="admin-loading">Загружаем участников...</p>
+    </div>
+
+</section>
+
             </section>
 
         </div>

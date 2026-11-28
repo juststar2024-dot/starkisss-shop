@@ -11,20 +11,11 @@
 
 <body>
 
-<!-- =========================================================
-     СКРЫТЫЙ ВХОД В DEV MODE
-========================================================= -->
-
+<!-- СКРЫТЫЙ ВХОД В DEV MODE -->
 <div id="devLogin" class="dev-login hidden">
     <div class="dev-login-box">
-
-        <div class="dev-login-title">
-            🛠 Режим разработчика
-        </div>
-
-        <div class="dev-login-text">
-            Введи код тестировщика:
-        </div>
+        <div class="dev-login-title">🛠 Режим разработчика</div>
+        <div class="dev-login-text">Введи код тестировщика:</div>
 
         <input
             type="password"
@@ -35,28 +26,16 @@
         >
 
         <div class="dev-login-buttons">
-            <button id="devLoginButton">
-                Войти
-            </button>
-
-            <button id="devCancelButton">
-                Отмена
-            </button>
+            <button id="devLoginButton">Войти</button>
+            <button id="devCancelButton">Отмена</button>
         </div>
-
     </div>
 </div>
 
-    <!-- ================= BACKGROUND ================= -->
+<!-- BACKGROUND -->
+<div class="snow-layer"></div>
 
-    <div class="snow-layer"></div>
-
-    
-<!-- ================= MAIN ISLAND MAP ================= -->
-
-
-<!-- ================= MAIN ISLAND MAP ================= -->
-
+<!-- ГЛАВНАЯ КАРТА ОСТРОВОВ -->
 <section class="island-home" id="islandHome">
 
     <div class="island-home-heading">
@@ -66,10 +45,9 @@
 
     <div class="island-world">
 
-        <!-- Звёздное небо -->
         <div class="sky-stars">✦　⋆　✧　·　✦　˚　✧　⋆　✦　·　✧</div>
 
-        <!-- 1. Мастерская Старки -->
+        <!-- Мастерская Старки -->
         <button class="world-island emoji-island workshop-island"
                 id="workshopIsland" type="button">
             <span class="island-emoji">🏠</span>
@@ -77,7 +55,7 @@
             <span class="island-status">✨ Открыто</span>
         </button>
 
-        <!-- 2. Зимний лес -->
+        <!-- Зимний лес -->
         <button class="world-island winter-forest"
                 id="winterForestIsland" type="button">
             <img src="NewYear2026/OstrovLes.png" alt="Зимний лес">
@@ -87,7 +65,7 @@
             </span>
         </button>
 
-        <!-- 3. Долина сладостей -->
+        <!-- Долина сладостей -->
         <button class="world-island emoji-island candy-island"
                 id="candyIsland" type="button">
             <span class="island-emoji">🍬</span>
@@ -95,7 +73,7 @@
             <span class="island-status">🔒 Скоро</span>
         </button>
 
-        <!-- 4. Туманность Нокса -->
+        <!-- Туманность Нокса -->
         <button class="world-island emoji-island nebula-island"
                 id="nebulaIsland" type="button">
             <span class="island-emoji">🌌</span>
@@ -103,7 +81,7 @@
             <span class="island-status">🔒 Скоро</span>
         </button>
 
-        <!-- 5. Секретный остров -->
+        <!-- Неизвестный остров -->
         <button class="world-island emoji-island secret-island"
                 id="secretIsland" type="button">
             <span class="island-emoji">🌠</span>
@@ -119,322 +97,166 @@
 
 </section>
 
+<!-- ИГРА -->
+<main class="game hidden" id="gameScreen">
 
-
-    <!-- ================= GAME ================= -->
-
-    <main class="game hidden" id="gameScreen">
-
-        <!-- TOP PANEL -->
-
-        <header class="day-panel">
-
-            <div class="day-info">
-                <div class="day-number" id="dayNumber">
-                    ⭐ ДЕНЬ 1 / 15
-                </div>
-
-                <div class="day-task" id="dayTask">
-                    Задача: узнать, что случилось с созвездием...
-                </div>
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+    <header class="day-panel">
+        <div class="day-info">
+            <div class="day-number" id="dayNumber">
+                ⭐ ДЕНЬ 1 / 15
             </div>
 
-            <div class="progress-area">
-
-                <div class="progress-text">
-                    Путешествие
-                </div>
-
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progressFill"></div>
-                </div>
-
+            <div class="day-task" id="dayTask">
+                Задача: узнать, что случилось с созвездием...
             </div>
+        </div>
 
-        </header>
+        <div class="progress-area">
+            <div class="progress-text">Путешествие</div>
 
-
-        <!-- ================= SCENE ================= -->
-
-        <section class="scene" id="scene">
-
-            <!-- Background -->
-
-            <div class="scene-background" id="sceneBackground"></div>
-
-
-            <!-- Characters -->
-
-            <div class="character character-left hidden" id="characterLeft">
-                <img id="characterLeftImage" src="" alt="">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
             </div>
+        </div>
+    </header>
 
-            <div class="character character-right hidden" id="characterRight">
-                <img id="characterRightImage" src="" alt="">
-            </div>
+    <!-- СЦЕНА -->
+    <section class="scene" id="scene">
 
+        <div class="scene-background" id="sceneBackground"></div>
 
-            <!-- Story message -->
+        <!-- Персонажи -->
+        <div class="character character-left hidden" id="characterLeft">
+            <img id="characterLeftImage" src="" alt="">
+        </div>
 
-            <div class="story-message hidden" id="storyMessage">
+        <div class="character character-right hidden" id="characterRight">
+            <img id="characterRightImage" src="" alt="">
+        </div>
 
-                <div class="speaker" id="speaker">
-                    Старки
-                </div>
+        <!-- Диалог -->
+        <div class="story-message hidden" id="storyMessage">
+            <div class="speaker" id="speaker">Старки</div>
+            <div class="dialogue" id="dialogue">...</div>
+        </div>
 
-                <div class="dialogue" id="dialogue">
-                    ...
-                </div>
+        <!-- Стартовый экран -->
+        <div class="start-screen" id="startScreen">
+            <div class="start-card">
+                <div class="start-star">⭐</div>
 
-            </div>
+                <h1>Зимнее путешествие</h1>
 
-
-            <!-- Start screen -->
-
-            <div class="start-screen" id="startScreen">
-
-                <div class="start-card">
-
-                    <div class="start-star">⭐</div>
-
-                    <h1>Зимнее путешествие</h1>
-
-                    <p>
-                        Маленькое новогоднее приключение
-                        Starkisss Shop.
-                    </p>
-
-                    <p class="start-small">
-                        Введи своё имя или никнейм,
-                        чтобы отправиться в путешествие.
-                    </p>
-
-                    <input
-                        type="text"
-                        id="nicknameInput"
-                        maxlength="20"
-                        placeholder="Твой никнейм..."
-                    >
-
-                    <button id="startButton">
-                        Начать путешествие ✨
-                    </button>
-
-                </div>
-
-            </div>
-
-
-            <!-- Continue button -->
-
-            <div class="dialogue-buttons">
-
-    <button
-        class="back-button hidden"
-        id="backButton"
-    >
-        ← Назад
-    </button>
-
-    <button
-        class="next-button hidden"
-        id="nextButton"
-    >
-        Далее →
-    </button>
-
-</div>
-
-
-            <!-- Chapter completed -->
-
-            <div
-                class="chapter-complete hidden"
-                id="chapterComplete"
-            >
-
-                <div class="complete-star">
-                    ⭐
-                </div>
-
-                <h2 id="completeTitle">
-                    День завершён!
-                </h2>
-
-                <p id="completeText">
-                    Продолжение уже совсем скоро...
+                <p>
+                    Маленькое новогоднее приключение
+                    Starkisss Shop.
                 </p>
 
-                <button id="completeButton">
-                    Продолжить
+                <p class="start-small">
+                    Введи своё имя или никнейм,
+                    чтобы отправиться в путешествие.
+                </p>
+
+                <input
+                    type="text"
+                    id="nicknameInput"
+                    maxlength="20"
+                    placeholder="Твой никнейм..."
+                >
+
+                <button id="startButton">
+                    Начать путешествие ✨
                 </button>
-
             </div>
+        </div>
 
-        </section>
-
-
-        <!-- ================= BOTTOM UI ================= -->
-
-        <footer class="game-footer">
-
-            <button class="footer-button" id="mapButton">
-                🗺️ Карта
+        <!-- Кнопки диалога -->
+        <div class="dialogue-buttons">
+            <button class="back-button hidden" id="backButton">
+                ← Назад
             </button>
 
-            <div class="stars-counter">
-
-                <span>
-                    ⭐ <b id="storyStars">0</b>/7
-                </span>
-
-                <span>
-                    ✨ <b id="secretStars">0</b>
-                </span>
-
-            </div>
-
-            <button class="footer-button" id="journalButton">
-                📖 Дневник
+            <button class="next-button hidden" id="nextButton">
+                Далее →
             </button>
+        </div>
 
-        </footer>
+        <!-- Завершение главы -->
+        <div class="chapter-complete hidden" id="chapterComplete">
+            <div class="complete-star">⭐</div>
 
-    </main>
+            <h2 id="completeTitle">День завершён!</h2>
 
+            <p id="completeText">
+                Продолжение уже совсем скоро...
+            </p>
 
-    
-<!-- ================= MAP OF ISLANDS ================= -->
+            <button id="completeButton">Продолжить</button>
+        </div>
 
-<div class="overlay hidden" id="mapOverlay">
+    </section>
 
-    <div class="overlay-card island-map-card">
+    <!-- НИЖНЯЯ ПАНЕЛЬ -->
+    <footer class="game-footer">
 
-        <button class="close-overlay" id="closeMap">
-            ×
+        <button class="footer-button" id="mapButton">
+            🗺️ Карта
         </button>
 
-        <h2>✨ Мир Старки</h2>
-
-        <p class="island-map-subtitle">
-            Исследуй острова, находи звёзды и открывай тайны!
-        </p>
-
-        <div class="island-world">
-
-            <!-- Облака -->
-            <img
-                src="NewYear2026/OstrovLesOblaka.png"
-                class="floating-clouds"
-                alt=""
-            >
-
-            <!-- Главный остров: Зимний лес -->
-            <button
-                class="world-island winter-forest"
-                id="winterForestIsland"
-                type="button"
-                aria-label="Зимний лес"
-            >
-                <img
-                    src="NewYear2026/OstrovLes.png"
-                    alt="Зимний лес"
-                >
-                <span class="island-label">🌲 Зимний лес</span>
-                <span class="island-status" id="winterForestStatus">
-                    🔒 Скоро откроется
-                </span>
-            </button>
-
-            <!-- Маленькие парящие островки -->
-            <img
-                src="NewYear2026/OstrovMini.png"
-                class="mini-island mini-island-one"
-                alt=""
-            >
-
-            <img
-                src="NewYear2026/OstrovMini.png"
-                class="mini-island mini-island-two"
-                alt=""
-            >
-
-            <!-- Заглушка мастерской -->
-            <button
-                class="world-island workshop-island"
-                id="workshopIsland"
-                type="button"
-            >
-                <span class="workshop-placeholder">🏠</span>
-                <span class="island-label">Мастерская Старки</span>
-                <span class="island-status">✨ Стартовая локация</span>
-            </button>
-
+        <div class="stars-counter">
+            <span>⭐ <b id="storyStars">0</b>/7</span>
+            <span>✨ <b id="secretStars">0</b></span>
         </div>
 
-        <p class="island-map-hint">
-            Некоторые острова пока скрывают свои секреты…
-        </p>
+        <button class="footer-button" id="journalButton">
+            📖 Дневник
+        </button>
 
+    </footer>
+
+</main>
+
+<!-- КАРТА ДНЕЙ -->
+<div class="overlay hidden" id="mapOverlay">
+    <div class="overlay-card">
+        <button class="close-overlay" id="closeMap">×</button>
+        <h2>🗺️ Путь путешествия</h2>
+        <p>Пройденные главы и доступные дни</p>
+        <div class="map" id="map"></div>
     </div>
-
 </div>
 
+<!-- ДНЕВНИК -->
+<div class="overlay hidden" id="journalOverlay">
+    <div class="overlay-card">
+        <button class="close-overlay" id="closeJournal">×</button>
+        <h2>📖 Дневник путешествия</h2>
 
-    <!-- ================= JOURNAL ================= -->
-
-    <div
-        class="overlay hidden"
-        id="journalOverlay"
-    >
-
-        <div class="overlay-card">
-
-            <button class="close-overlay" id="closeJournal">
-                ×
-            </button>
-
-            <h2>📖 Дневник путешествия</h2>
-
-            <div id="journalList">
-                <!-- создаётся через JS -->
-            </div>
-
+        <div id="journalList">
+            <!-- создаётся через JS -->
         </div>
-
     </div>
+</div>
 
-
-    <!-- ================= TEST MODE ================= -->
-
-    <div
-    class="test-panel"
-    id="testPanel"
->
+<!-- TEST MODE -->
+<div class="test-panel" id="testPanel">
 
     <div class="dev-status">
         🛠 DEV MODE АКТИВЕН
     </div>
 
-    <div class="test-title">
-        🛠 TEST MODE
-    </div>
+    <div class="test-title">🛠 TEST MODE</div>
 
-    <select id="testDaySelect">
-    </select>
+    <select id="testDaySelect"></select>
 
-    <button id="testDayButton">
-        Перейти
-    </button>
-
-    <button id="resetButton">
-        Сбросить
-    </button>
+    <button id="testDayButton">Перейти</button>
+    <button id="resetButton">Сбросить</button>
 
 </div>
 
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="newyear26.js"></script>
+
 </body>
 </html>
