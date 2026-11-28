@@ -504,9 +504,32 @@ function updateBackground(location) {
         "linear-gradient(180deg, #263a78, #182652)";
 }
 
-/* =========================================================
+/* =========================================
+   CHARACTER FOCUS
+   ========================================= */
+
+function updateCharacterFocus(activePosition) {
+    const characters = [
+        { element: characterLeft, position: "left" },
+        { element: characterRight, position: "right" }
+    ];
+
+    characters.forEach(({ element, position }) => {
+        if (element.classList.contains("hidden")) return;
+
+        element.classList.remove("speaking", "listening");
+
+        if (activePosition === position) {
+            element.classList.add("speaking");
+        } else {
+            element.classList.add("listening");
+        }
+    });
+}
+
+/* =========================================
    SHOW SCENE
-   ========================================================= */
+   ========================================= */
 
 function showScene() {
     const story = storyDays[currentDay];
@@ -526,39 +549,83 @@ function showScene() {
 
     storyMessage.classList.toggle("narration", isNarration);
 
-    hideCharacters();
-
+    // Обновляем спрайт говорящего
     if (scene.character && scene.position) {
         const baseImage = characterImages[scene.character];
 
-        if (baseImage) {
+        let targetCharacter;
+        let targetImage;
+
+        if (scene.position === "left") {
+            targetCharacter = characterLeft;
+            targetImage = characterLeftImage;
+        } else if (scene.position === "right") {
+            targetCharacter = characterRight;
+            targetImage = characterRightImage;
+        }
+
+        if (baseImage && targetCharacter && targetImage) {
+            const wasHidden =
+                targetCharacter.classList.contains("hidden");
+
             const emotionImage = scene.emotion
                 ? baseImage.replace(".png", `_${scene.emotion}.png`)
                 : baseImage;
 
-            let targetCharacter;
-            let targetImage;
+            targetImage.onerror = () => {
+                targetImage.onerror = null;
+                targetImage.src = baseImage;
+            };
 
-            if (scene.position === "left") {
-                targetCharacter = characterLeft;
-                targetImage = characterLeftImage;
-            } else if (scene.position === "right") {
-                targetCharacter = characterRight;
-                targetImage = characterRightImage;
-            }
+            targetImage.src = emotionImage;
+            targetImage.alt = `${scene.character} — ${scene.emotion || "обычное выражение"}`;
 
-            if (targetCharacter && targetImage) {
-                targetImage.onerror = () => {
-                    targetImage.onerror = null;
-                    targetImage.src = baseImage;
-                };
+            targetCharacter.classList.remove("hidden");
 
-                targetImage.src = emotionImage;
-                targetImage.alt = `${scene.character} — ${scene.emotion || "обычное выражение"}`;
-
-                targetCharacter.classList.remove("hidden");
+            // Анимация появления
+            if (wasHidden) {
+                targetCharacter.classList.remove("character-enter");
+                void targetCharacter.offsetWidth;
+                targetCharacter.classList.add("character-enter");
             }
         }
+
+        updateCharacterFocus(scene.position);
+// Дрожание Шугара в испуганной эмоции
+characterLeft.classList.remove("sugar-panic");
+characterRight.classList.remove("sugar-panic");
+
+if (scene.character === "sugar" && scene.emotion === "scared") {
+    const sugarElement = scene.position === "left"
+        ? characterLeft
+        : characterRight;
+
+    sugarElement.classList.add("sugar-panic");
+}
+characterLeft.classList.remove("sugar-curious");
+characterRight.classList.remove("sugar-curious");
+
+if (scene.character === "sugar" && scene.emotion === "curious") {
+    const sugarElement = scene.position === "left"
+        ? characterLeft
+        : characterRight;
+
+    sugarElement.classList.add("sugar-curious");
+}
+characterLeft.classList.remove("sugar-worried");
+characterRight.classList.remove("sugar-worried");
+
+if (scene.character === "sugar" && scene.emotion === "worried") {
+    const sugarElement = scene.position === "left"
+        ? characterLeft
+        : characterRight;
+
+    sugarElement.classList.add("sugar-worried");
+}
+
+    } else {
+        // Повествование: оба персонажа затемнены
+        updateCharacterFocus(null);
     }
 
     storyMessage.classList.remove("hidden");

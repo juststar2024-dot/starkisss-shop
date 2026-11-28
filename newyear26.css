@@ -1587,196 +1587,334 @@ body {
     display: none;
 }
 /* =================================
-   MOBILE VISUAL NOVEL — UPDATED
+   MOBILE VISUAL NOVEL — BIG SPRITES
    ================================= */
 
 @media (max-width: 600px) {
 
-    /* Основная игровая область */
-
-    .game {
-        min-height: 100svh;
-        padding: 8px;
-    }
-
     .scene {
-        position: relative;
-        flex: 1;
-        height: calc(100svh - 170px);
-        min-height: 620px;
-        margin-top: 10px;
-        overflow: hidden;
-        border-radius: 18px;
+        min-height: 620px !important;
+        height: calc(100svh - 170px) !important;
     }
 
-    /* Персонажи */
+    /* Увеличиваем область персонажей */
 
-    .character {
-        position: absolute;
-        bottom: 190px;
+    .scene .character {
+        position: absolute !important;
 
-        width: 64%;
-        height: 62%;
+        width: 78% !important;
+        height: 65% !important;
 
-        max-width: none;
+        max-width: none !important;
 
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
+        bottom: 190px !important;
 
-        z-index: 3;
-        pointer-events: none;
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: center !important;
+
+        z-index: 3 !important;
     }
 
-    .character-left {
-        left: -8%;
+    .scene .character-left {
+        left: -12% !important;
+        right: auto !important;
     }
 
-    .character-right {
-        right: -8%;
+    .scene .character-right {
+        right: -12% !important;
+        left: auto !important;
     }
 
-    .character img {
-        width: 100%;
-        height: 100%;
+    /* Сам спрайт */
 
-        max-height: 55vh;
+    .scene .character img {
+        display: block !important;
 
-        object-fit: contain;
-        object-position: bottom center;
+        width: 100% !important;
+        height: 100% !important;
 
-        transform: scale(1.12);
-        transform-origin: bottom center;
+        max-height: 55vh !important;
 
-        filter: drop-shadow(
-            0 8px 14px rgba(0,0,0,0.3)
-        );
+        object-fit: contain !important;
+        object-position: bottom center !important;
+
+        transform: scale(1.45) !important;
+        transform-origin: bottom center !important;
     }
 
-    /* Диалоговая панель */
+    /* Диалог */
 
     .story-message {
-        position: absolute;
+        left: 10px !important;
+        right: 10px !important;
+        bottom: 70px !important;
 
-        left: 10px;
-        right: 10px;
-        bottom: 70px;
+        min-height: 115px !important;
+        padding: 15px !important;
 
-        width: auto;
-        min-height: 115px;
-
-        padding: 15px 16px;
-
-        border-radius: 18px;
-
-        z-index: 10;
-    }
-
-    .speaker {
-        font-size: 15px;
-        margin-bottom: 7px;
+        z-index: 10 !important;
     }
 
     .dialogue {
-        font-size: 16px;
-        line-height: 1.45;
-
-        padding-right: 0;
+        font-size: 16px !important;
+        line-height: 1.5 !important;
+        padding-right: 0 !important;
     }
 
-    /* Повествование */
-
-    .story-message.narration {
-        bottom: 70px;
-        text-align: center;
+    .speaker {
+        font-size: 15px !important;
     }
 
-    .story-message.narration .dialogue {
-        font-size: 16px;
-        line-height: 1.5;
-    }
-
-    /* Кнопки управления */
+    /* Кнопки */
 
     .dialogue-buttons {
-        position: absolute;
-
-        right: 12px;
-        bottom: 12px;
-
-        display: flex;
-        gap: 7px;
-
-        z-index: 20;
+        right: 12px !important;
+        bottom: 12px !important;
+        z-index: 20 !important;
     }
 
     .next-button,
     .back-button {
-        min-height: 42px;
-
-        padding: 10px 14px;
-
-        font-size: 13px;
-        border-radius: 12px;
+        min-height: 42px !important;
+        padding: 10px 14px !important;
+        font-size: 13px !important;
     }
 
     /* Нижняя панель */
 
     .game-footer {
-        display: flex;
-        flex-wrap: nowrap;
-
-        justify-content: space-between;
-        align-items: center;
-
-        gap: 5px;
-        margin-top: 9px;
-        padding: 4px 0;
-    }
-
-    .footer-button {
-        min-height: 42px;
-        padding: 9px 10px;
-        font-size: 12px;
+        flex-wrap: nowrap !important;
+        justify-content: space-between !important;
+        gap: 5px !important;
     }
 
     .stars-counter {
-        width: auto;
-        order: 0;
-        gap: 8px;
-        font-size: 12px;
+        width: auto !important;
+        order: 0 !important;
+        gap: 7px !important;
     }
 
-    /* Карта и дневник */
+    .footer-button {
+        min-height: 42px !important;
+        padding: 8px !important;
+        font-size: 12px !important;
+    }
+}
+/* =========================================
+   MOBILE FIX — SPRITE SIZE AND FRAME
+   ========================================= */
 
-    .overlay-card {
-        padding: 22px 15px;
-        max-height: 90svh;
+@media (max-width: 600px) {
+
+    /* Контейнеры персонажей */
+    .scene .character {
+        position: absolute !important;
+
+        width: 52% !important;
+        height: 55% !important;
+
+        max-width: none !important;
+        max-height: none !important;
+
+        bottom: 185px !important;
+
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: center !important;
+
+        z-index: 3 !important;
+
+        /* Убираем рамку */
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+
+        overflow: visible !important;
     }
 
-    .map {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
+    /* Убираем возможные декоративные линии */
+    .scene .character::before,
+    .scene .character::after {
+        display: none !important;
+        content: none !important;
+        border: none !important;
     }
 
-    /* Стартовый экран */
-
-    .start-card {
-        padding: 30px 20px;
+    /* Позиция Старки */
+    .scene .character-left {
+        left: -2% !important;
+        right: auto !important;
     }
 
-    .start-card h1 {
-        font-size: 26px;
+    /* Позиция второго персонажа */
+    .scene .character-right {
+        right: -2% !important;
+        left: auto !important;
     }
 
-    /* Панель тестирования */
+    /* Само изображение */
+    .scene .character img {
+        display: block !important;
 
-    .test-panel {
-        left: 5px;
-        right: 5px;
-        bottom: 5px;
+        width: 100% !important;
+        height: 100% !important;
 
-        justify-content: center;
-        flex-wrap: wrap;
+        max-height: 46vh !important;
+
+        object-fit: contain !important;
+        object-position: bottom center !important;
+
+        transform: scale(1.0) !important;
+        transform-origin: bottom center !important;
+
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+
+        background: transparent !important;
     }
+
+}
+/* =========================================
+   VISUAL NOVEL — ANIMATIONS
+   ========================================= */
+
+/* Плавное переключение яркости персонажей */
+
+.character {
+    transition:
+        opacity 0.35s ease,
+        filter 0.35s ease,
+        transform 0.35s ease;
+
+    will-change: opacity, filter, transform;
+}
+
+/* Говорящий персонаж */
+
+.character.speaking {
+    opacity: 1;
+    filter: brightness(1) saturate(1);
+
+    transform: translateY(-4px) scale(1.02);
+
+    z-index: 4;
+}
+
+/* Персонаж, который слушает */
+
+.character.listening {
+    opacity: 0.48;
+    filter: brightness(0.55) saturate(0.7);
+
+    transform: translateY(0) scale(0.97);
+
+    z-index: 3;
+}
+
+/* Появление персонажа */
+
+.character.character-enter {
+    animation: characterAppear 0.45s ease-out;
+}
+
+@keyframes characterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Лёгкое движение диалоговой панели */
+
+.story-message:not(.hidden) {
+    animation: dialogueAppear 0.25s ease-out;
+}
+
+@keyframes dialogueAppear {
+    from {
+        opacity: 0.65;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Мобильные настройки */
+
+@media (max-width: 600px) {
+    .character.speaking {
+        transform: translateY(-3px) scale(1.02);
+    }
+
+    .character.listening {
+        transform: translateY(0) scale(0.97);
+    }
+}
+
+/* Отключение анимаций, если пользователь этого предпочитает */
+
+@media (prefers-reduced-motion: reduce) {
+    .character,
+    .story-message {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+/* =========================================
+   SUGAR PANIC ANIMATION
+   ========================================= */
+
+@keyframes sugarPanic {
+    0%   { transform: translateX(0) rotate(0deg); }
+    15%  { transform: translateX(-2px) rotate(-1deg); }
+    30%  { transform: translateX(2px) rotate(1deg); }
+    45%  { transform: translateX(-3px) rotate(-1deg); }
+    60%  { transform: translateX(2px) rotate(1deg); }
+    75%  { transform: translateX(-1px) rotate(0deg); }
+    100% { transform: translateX(0) rotate(0deg); }
+}
+
+/* Дрожание только испуганного Шугара */
+
+.character.sugar-panic img {
+    animation: sugarPanic 0.18s ease-in-out infinite;
+    transform-origin: center bottom;
+}
+@keyframes sugarCurious {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -7px;
+    }
+}
+
+.character.sugar-curious img {
+    animation: sugarCurious 1.4s ease-in-out infinite;
+}
+@keyframes sugarWorried {
+    0%, 100% {
+        rotate: 0deg;
+    }
+    25% {
+        rotate: -1.5deg;
+    }
+    75% {
+        rotate: 1.5deg;
+    }
+}
+
+.character.sugar-worried img {
+    animation: sugarWorried 1.8s ease-in-out infinite;
+    transform-origin: center bottom;
 }
